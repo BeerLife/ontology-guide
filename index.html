@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ontology in Banking — A Business Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --border: #e2ded6;
+  --text: #2c2c2c;
+  --text-dim: #6b6560;
+  --navy: #1b2a3d;
+  --blue: #2b6297;
+  --blue-light: #e6eff8;
+  --green: #1e7a52;
+  --green-light: #e4f5ec;
+  --amber: #a86d12;
+  --amber-light: #fdf2de;
+  --rose: #9e3654;
+  --rose-light: #fce6ed;
+  --purple: #5e44a2;
+  --purple-light: #eee9f8;
+  --teal: #0d7568;
+  --teal-light: #e0f4f0;
+  --slate: #4a5568;
+  --slate-light: #edf0f4;
+  --radius: 12px;
+  --shadow: 0 2px 14px rgba(0,0,0,.05);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+
+.hero {
+  background: linear-gradient(135deg, #1b2a3d 0%, #2e4a6e 50%, #3b6a8c 100%);
+  color:#fff; padding:72px 32px 64px; text-align:center;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.8rem; margin-bottom:14px; font-weight:700; }
+.hero p { font-size:1.15rem; max-width:640px; margin:0 auto; opacity:.85; line-height:1.7; }
+
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+
+.tab-bar {
+  display:flex; gap:0; margin:40px auto 0; max-width:880px; padding:0 24px;
+  border-bottom:2px solid var(--border); overflow-x:auto;
+}
+.tab-btn {
+  padding:14px 20px; font-size:.88rem; font-weight:600; background:none; border:none;
+  color:var(--text-dim); cursor:pointer; border-bottom:3px solid transparent;
+  margin-bottom:-2px; white-space:nowrap; transition:all .2s;
+}
+.tab-btn:hover { color:var(--text); }
+.tab-btn.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+.tab-panel { display:none; padding:40px 0 56px; }
+.tab-panel.active { display:block; }
+
+.sec-label {
+  display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.8px; padding:5px 14px; border-radius:20px; margin-bottom:16px;
+}
+.lb { background:var(--blue-light); color:var(--blue); }
+.lg { background:var(--green-light); color:var(--green); }
+.la { background:var(--amber-light); color:var(--amber); }
+.lr { background:var(--rose-light); color:var(--rose); }
+.lp { background:var(--purple-light); color:var(--purple); }
+.lt { background:var(--teal-light); color:var(--teal); }
+.ls { background:var(--slate-light); color:var(--slate); }
+
+h2 { font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:16px; color:var(--navy); }
+h3 { font-size:1.05rem; font-weight:700; margin:28px 0 10px; color:var(--navy); }
+p { margin-bottom:14px; }
+ul { padding-left:20px; margin-bottom:14px; }
+li { margin-bottom:6px; }
+
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px 24px; box-shadow:var(--shadow);
+}
+.card-icon { font-size:1.6rem; margin-bottom:8px; }
+.card h4 { font-size:.98rem; font-weight:700; margin-bottom:6px; color:var(--navy); }
+.card p { font-size:.88rem; color:var(--text-dim); margin:0; }
+
+.bubble-row { display:flex; gap:12px; align-items:flex-start; margin:14px 0; }
+.bubble-avatar {
+  width:38px; height:38px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:.82rem; font-weight:700; flex-shrink:0; color:#fff;
+}
+.bubble {
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:12px 18px; font-size:.9rem; box-shadow:var(--shadow); max-width:540px;
+}
+.bubble.ai { background:var(--blue-light); border-color:#c0d5ea; }
+.bubble .label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; margin-bottom:4px; }
+
+.scenario-wrap { margin:24px 0; }
+.scenario-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+.s-btn {
+  padding:10px 20px; border-radius:8px; border:1px solid var(--border);
+  background:var(--surface); font-size:.88rem; font-weight:600; cursor:pointer;
+  color:var(--text-dim); transition:all .2s;
+}
+.s-btn.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+.scenario { display:none; }
+.scenario.active { display:block; }
+
+.flow { margin:24px 0; }
+.flow-step {
+  display:flex; gap:16px; align-items:flex-start; position:relative; padding-bottom:28px;
+}
+.flow-step:last-child { padding-bottom:0; }
+.flow-step::before {
+  content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px; background:var(--border);
+}
+.flow-step:last-child::before { display:none; }
+.flow-num {
+  width:40px; height:40px; border-radius:50%; background:var(--blue); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+  font-size:.92rem; flex-shrink:0; z-index:1;
+}
+.flow-content h4 { font-size:.95rem; font-weight:700; margin-bottom:4px; color:var(--navy); }
+.flow-content p { font-size:.88rem; color:var(--text-dim); margin:0; }
+
+.cmp-table { width:100%; border-collapse:collapse; margin:20px 0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.cmp-table th { background:var(--navy); color:#fff; text-align:left; padding:14px 18px; font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.8px; }
+.cmp-table td { padding:14px 18px; border-top:1px solid var(--border); font-size:.9rem; background:var(--surface); }
+.cmp-table tr:hover td { background:#f5f3ee; }
+.bad { color:var(--rose); }
+.good { color:var(--green); font-weight:600; }
+
+.arch { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px; margin:24px 0; box-shadow:var(--shadow); text-align:center; }
+.arch-tier { margin:8px 0; }
+.arch-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.6px; color:var(--text-dim); margin-bottom:8px; }
+.arch-boxes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.arch-box { padding:10px 22px; border-radius:8px; font-size:.85rem; font-weight:600; }
+.ab1 { background:var(--blue-light); color:var(--blue); border:1px solid #c0d5ea; }
+.ab2 { background:var(--green-light); color:var(--green); border:1px solid #b0dcc8; }
+.ab3 { background:var(--amber-light); color:var(--amber); border:1px solid #ecd8a8; }
+.ab4 { background:var(--teal-light); color:var(--teal); border:1px solid #a4d8d0; }
+.ab5 { background:var(--purple-light); color:var(--purple); border:1px solid #cbc0e4; }
+.ab6 { background:var(--rose-light); color:var(--rose); border:1px solid #ecc0cc; }
+.ab7 { background:var(--slate-light); color:var(--slate); border:1px solid #c8cdd6; }
+.arch-arrow { font-size:1.3rem; color:var(--border); margin:6px 0; }
+
+.acc-item { border:1px solid var(--border); border-radius:var(--radius); margin:10px 0; background:var(--surface); box-shadow:var(--shadow); overflow:hidden; }
+.acc-header {
+  padding:16px 22px; cursor:pointer; display:flex; justify-content:space-between;
+  align-items:center; font-weight:600; font-size:.95rem; color:var(--navy); user-select:none;
+}
+.acc-header:hover { background:#f7f5f0; }
+.acc-chevron { transition:transform .25s; font-size:1.1rem; color:var(--text-dim); }
+.acc-item.open .acc-chevron { transform:rotate(180deg); }
+.acc-body { padding:0 22px 20px; font-size:.9rem; color:var(--text-dim); display:none; }
+.acc-item.open .acc-body { display:block; }
+
+.callout { border-radius:var(--radius); padding:20px 24px; margin:20px 0; }
+.callout h4 { font-size:.95rem; margin-bottom:6px; }
+.callout p { font-size:.88rem; margin:0; }
+.callout-amber { background:var(--amber-light); border:1px solid #ecd8a8; }
+.callout-green { background:var(--green-light); border:1px solid #b0dcc8; }
+.callout-rose { background:var(--rose-light); border:1px solid #ecc0cc; }
+.callout-teal { background:var(--teal-light); border:1px solid #a4d8d0; }
+.callout-purple { background:var(--purple-light); border:1px solid #cbc0e4; }
+
+/* Ontology tree */
+.ont-tree { margin:20px 0; }
+.ont-node {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:14px 20px; margin:8px 0; box-shadow:var(--shadow); cursor:pointer;
+  transition:all .2s;
+}
+.ont-node:hover { border-color:var(--blue); }
+.ont-node.open { border-color:var(--blue); }
+.ont-node-header { display:flex; justify-content:space-between; align-items:center; }
+.ont-node-title { font-weight:700; color:var(--navy); font-size:.95rem; }
+.ont-node-type { font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; padding:3px 10px; border-radius:12px; }
+.ont-children { padding-left:28px; border-left:2px solid var(--border); margin-left:16px; display:none; }
+.ont-node.open > .ont-children { display:block; }
+.ont-props { margin-top:10px; display:none; }
+.ont-node.open > .ont-props { display:block; }
+.ont-prop { font-size:.84rem; color:var(--text-dim); padding:3px 0; }
+.ont-prop strong { color:var(--text); }
+
+.rel-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px 22px; margin:10px 0; box-shadow:var(--shadow);
+}
+.rel-card .rel-line {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 0;
+}
+.rel-entity { padding:6px 14px; border-radius:6px; font-size:.84rem; font-weight:600; }
+.rel-arrow { color:var(--text-dim); font-size:.9rem; }
+.rel-label { font-size:.78rem; color:var(--blue); font-weight:600; text-transform:uppercase; letter-spacing:.6px; }
+
+.vs-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:20px 0; }
+.vs-card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; box-shadow:var(--shadow); text-align:center;
+}
+.vs-card h4 { font-size:.9rem; color:var(--navy); margin-bottom:8px; }
+.vs-card p { font-size:.82rem; color:var(--text-dim); margin:0; }
+
+@media(max-width:700px) {
+  .hero h1 { font-size:1.9rem; }
+  .cards { grid-template-columns:1fr; }
+  .vs-grid { grid-template-columns:1fr; }
+  .tab-btn { padding:12px 12px; font-size:.78rem; }
+  h2 { font-size:1.45rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Ontology in Banking</h1>
+  <p>A practical business guide — how a shared conceptual model of your organization's knowledge enables smarter AI, better data governance, and consistent understanding across the enterprise.</p>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="problem">The Problem</button>
+  <button class="tab-btn" data-tab="what">What Is It?</button>
+  <button class="tab-btn" data-tab="compare">Ontology vs Others</button>
+  <button class="tab-btn" data-tab="example">Bank Example</button>
+  <button class="tab-btn" data-tab="how">How It's Built</button>
+  <button class="tab-btn" data-tab="action">See It In Action</button>
+  <button class="tab-btn" data-tab="benefits">Benefits</button>
+</div>
+
+<div class="wrap">
+
+<!-- ====== TAB 1: PROBLEM ====== -->
+<div class="tab-panel active" id="tab-problem">
+  <span class="sec-label lr">The Challenge</span>
+  <h2>Everyone Speaks a Different Language</h2>
+  <p>At <strong>Meridian Bank</strong>, the same word means different things to different teams — and systems are even worse:</p>
+
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--blue);">RL</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--blue);">Retail Banking</div>
+      A <strong>"Customer"</strong> is an individual with a deposit account.<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They track customers by Social Security Number in their CRM.</span>
+    </div>
+  </div>
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--green);">CL</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--green);">Commercial Lending</div>
+      A <strong>"Customer"</strong> is a business entity with a loan relationship.<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They track customers by Tax ID and DUNS number in their origination system.</span>
+    </div>
+  </div>
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--purple);">KY</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--purple);">KYC / Compliance</div>
+      A <strong>"Customer"</strong> is any party subject to due diligence — individuals, businesses, trusts, and beneficial owners.<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They track customers by a global Party ID in the AML platform.</span>
+    </div>
+  </div>
+
+  <h3>The Consequences</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🔀</div><h4>No Common Language</h4><p>When someone says "customer," "account," or "product," every system and team interprets it differently. Integration projects take months just to align definitions.</p></div>
+    <div class="card"><div class="card-icon">🤖</div><h4>AI Can't Reason</h4><p>An AI asked "how many customers do we have?" can't answer accurately because there's no shared definition of what a "customer" is across systems.</p></div>
+    <div class="card"><div class="card-icon">🧩</div><h4>Siloed Knowledge</h4><p>Expertise about how concepts relate (e.g., a customer can be a borrower AND a depositor AND a guarantor) lives in people's heads — not in any system.</p></div>
+    <div class="card"><div class="card-icon">⚖️</div><h4>Regulatory Gaps</h4><p>Regulators ask "show us all exposures to Entity X." Without a unified model, the bank scrambles to stitch data from 15 systems.</p></div>
+  </div>
+</div>
+
+<!-- ====== TAB 2: WHAT IS IT ====== -->
+<div class="tab-panel" id="tab-what">
+  <span class="sec-label lb">The Concept</span>
+  <h2>A Shared Map of What Your Business Knows</h2>
+  <p>An <strong>ontology</strong> is a formal, structured model that defines the key <strong>concepts</strong> in your business, their <strong>properties</strong>, and the <strong>relationships</strong> between them. It goes beyond a glossary — it captures how things connect and what rules govern them.</p>
+
+  <div class="cards" style="margin:28px 0;">
+    <div class="card" style="border-left:4px solid var(--blue);">
+      <div class="card-icon">🏷️</div>
+      <h4>Classes (Concepts)</h4>
+      <p>The core "things" in your business: Customer, Account, Loan, Transaction, Collateral, Product. Each class has a precise definition.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div class="card-icon">📋</div>
+      <h4>Properties (Attributes)</h4>
+      <p>What describes each concept: a Customer has a name, segment, and onboarding date. A Loan has a principal amount, rate, and maturity date.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--amber);">
+      <div class="card-icon">🔗</div>
+      <h4>Relationships</h4>
+      <p>How concepts connect: a Customer <em>holds</em> an Account, an Account <em>secures</em> a Loan, a Loan <em>is collateralized by</em> a Property.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <div class="card-icon">📐</div>
+      <h4>Rules &amp; Constraints</h4>
+      <p>Business logic: "Every Loan must have at least one Borrower." "A Customer cannot be both an Employee and an External Party."</p>
+    </div>
+  </div>
+
+  <h3>An Everyday Analogy</h3>
+  <p>Imagine you're organizing a library. A <strong>glossary</strong> tells you what "novel" and "biography" mean. A <strong>catalog</strong> tells you which books you have. But an <strong>ontology</strong> goes further — it defines that a Novel is a type of Book, that Books have Authors, that Authors are People, that People can also be Subjects of Biographies, and that a Series is an ordered collection of Books. It's the <em>knowledge architecture</em> that makes everything findable and connected.</p>
+
+  <div class="arch">
+    <div class="arch-tier">
+      <div class="arch-label">Ontology Layer (concepts &amp; relationships)</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab1">What is a "Customer"?</div>
+        <div class="arch-box ab2">How do entities relate?</div>
+        <div class="arch-box ab3">What rules apply?</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ informs</div>
+    <div class="arch-tier">
+      <div class="arch-label">Semantic Layer (metrics &amp; measures)</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab4">How is "Revenue" calculated?</div>
+        <div class="arch-box ab4">What dimensions exist?</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ feeds</div>
+    <div class="arch-tier">
+      <div class="arch-label">Consumers</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab5">AI Agents</div>
+        <div class="arch-box ab5">Data Integration</div>
+        <div class="arch-box ab5">Search &amp; Discovery</div>
+        <div class="arch-box ab5">Regulatory Filings</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>🔗 Ontology + Semantic Layer</h4>
+    <p>The ontology defines <strong>what things are</strong> and how they relate. The semantic layer defines <strong>how to measure them</strong>. Together, they give AI and humans a complete understanding: "A Customer (ontology) has a Lifetime Value (semantic layer) calculated as projected 10-year discounted revenue."</p>
+  </div>
+</div>
+
+<!-- ====== TAB 3: COMPARE ====== -->
+<div class="tab-panel" id="tab-compare">
+  <span class="sec-label ls">Comparison</span>
+  <h2>Ontology vs. Glossary vs. Semantic Layer vs. Data Model</h2>
+  <p>These terms are often confused. Here's how they differ and where each fits:</p>
+
+  <table class="cmp-table">
+    <tr><th style="width:22%;">Concept</th><th>What It Does</th><th>Banking Example</th></tr>
+    <tr>
+      <td><strong>Glossary</strong></td>
+      <td>A list of terms and their plain-English definitions. No relationships or structure.</td>
+      <td>"Customer: A party with whom the bank has a business relationship."</td>
+    </tr>
+    <tr>
+      <td><strong>Data Model</strong></td>
+      <td>A technical blueprint of database tables, columns, and foreign keys. Designed for engineers.</td>
+      <td>Table <em>cust_master</em> with columns <em>cust_id</em>, <em>tax_id</em>, <em>seg_cd</em>, FK to <em>acct_rel</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Semantic Layer</strong></td>
+      <td>A business-friendly mapping of metrics and dimensions on top of data. Focused on <em>measurement</em>.</td>
+      <td>"Net Interest Income = interest earned − interest paid, from completed periods only."</td>
+    </tr>
+    <tr>
+      <td><strong>Ontology</strong></td>
+      <td>A rich knowledge model of concepts, properties, relationships, hierarchies, and rules. Focused on <em>meaning and reasoning</em>.</td>
+      <td>"A Customer is a Party. A Party can be an Individual or an Organization. A Customer <em>holds</em> Accounts, and <em>may be</em> a Borrower, Guarantor, or Depositor."</td>
+    </tr>
+  </table>
+
+  <h3>How They Layer Together</h3>
+  <div class="arch">
+    <div class="arch-tier">
+      <div class="arch-label">Foundational (most abstract)</div>
+      <div class="arch-boxes"><div class="arch-box ab5" style="min-width:280px;">Ontology — what things ARE</div></div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="arch-tier">
+      <div class="arch-label">Measurement</div>
+      <div class="arch-boxes"><div class="arch-box ab4" style="min-width:280px;">Semantic Layer — how to MEASURE things</div></div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="arch-tier">
+      <div class="arch-label">Implementation</div>
+      <div class="arch-boxes"><div class="arch-box ab1" style="min-width:280px;">Data Model — how things are STORED</div></div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="arch-tier">
+      <div class="arch-label">Communication</div>
+      <div class="arch-boxes"><div class="arch-box ab3" style="min-width:280px;">Glossary — how things are EXPLAINED</div></div>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <h4>💡 Why Banks Need All Four</h4>
+    <p>A glossary alone can't power AI reasoning. A data model alone can't bridge business and technical teams. A semantic layer alone can't answer "what IS a customer?" The ontology provides the conceptual foundation that makes everything else coherent.</p>
+  </div>
+</div>
+
+<!-- ====== TAB 4: BANK EXAMPLE ====== -->
+<div class="tab-panel" id="tab-example">
+  <span class="sec-label lg">Meridian Bank Example</span>
+  <h2>The Banking Ontology</h2>
+  <p>Below is a simplified ontology for Meridian Bank. Click any concept to explore its properties and sub-types:</p>
+
+  <div class="ont-tree">
+    <div class="ont-node" onclick="this.classList.toggle('open')">
+      <div class="ont-node-header">
+        <span class="ont-node-title">👤 Party</span>
+        <span class="ont-node-type" style="background:var(--blue-light);color:var(--blue);">Root Class</span>
+      </div>
+      <div class="ont-props">
+        <div class="ont-prop"><strong>Definition:</strong> Any individual, organization, or legal entity known to the bank.</div>
+        <div class="ont-prop"><strong>Properties:</strong> Party ID, Legal Name, Tax Identifier, Status, Onboarding Date</div>
+        <div class="ont-prop"><strong>Rule:</strong> Every Party must have a unique Party ID and at least one Tax Identifier.</div>
+      </div>
+      <div class="ont-children">
+        <div class="ont-node" onclick="event.stopPropagation(); this.classList.toggle('open')">
+          <div class="ont-node-header">
+            <span class="ont-node-title">🧑 Individual</span>
+            <span class="ont-node-type" style="background:var(--green-light);color:var(--green);">Subclass of Party</span>
+          </div>
+          <div class="ont-props">
+            <div class="ont-prop"><strong>Definition:</strong> A natural person — retail customers, beneficial owners, guarantors.</div>
+            <div class="ont-prop"><strong>Additional Properties:</strong> Date of Birth, SSN, Citizenship, Occupation</div>
+            <div class="ont-prop"><strong>Rule:</strong> Must be 18+ to hold an account independently.</div>
+          </div>
+        </div>
+        <div class="ont-node" onclick="event.stopPropagation(); this.classList.toggle('open')">
+          <div class="ont-node-header">
+            <span class="ont-node-title">🏢 Organization</span>
+            <span class="ont-node-type" style="background:var(--amber-light);color:var(--amber);">Subclass of Party</span>
+          </div>
+          <div class="ont-props">
+            <div class="ont-prop"><strong>Definition:</strong> A business, government, nonprofit, or trust entity.</div>
+            <div class="ont-prop"><strong>Additional Properties:</strong> DUNS Number, Industry (NAICS), Incorporation State, Entity Type</div>
+            <div class="ont-prop"><strong>Rule:</strong> Must have at least one Beneficial Owner identified (BSA/AML).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ont-node" onclick="this.classList.toggle('open')">
+      <div class="ont-node-header">
+        <span class="ont-node-title">🏦 Account</span>
+        <span class="ont-node-type" style="background:var(--teal-light);color:var(--teal);">Core Class</span>
+      </div>
+      <div class="ont-props">
+        <div class="ont-prop"><strong>Definition:</strong> A contractual arrangement between the bank and a Party for a financial service.</div>
+        <div class="ont-prop"><strong>Properties:</strong> Account Number, Open Date, Status, Currency, Branch</div>
+        <div class="ont-prop"><strong>Rule:</strong> Every Account must be linked to at least one Party with a defined Role.</div>
+      </div>
+      <div class="ont-children">
+        <div class="ont-node" onclick="event.stopPropagation(); this.classList.toggle('open')">
+          <div class="ont-node-header">
+            <span class="ont-node-title">💰 Deposit Account</span>
+            <span class="ont-node-type" style="background:var(--green-light);color:var(--green);">Subclass</span>
+          </div>
+          <div class="ont-props">
+            <div class="ont-prop"><strong>Types:</strong> Checking, Savings, Money Market, Certificate of Deposit</div>
+            <div class="ont-prop"><strong>Additional Properties:</strong> Interest Rate, FDIC Insured (Yes/No), Maturity Date (CDs)</div>
+          </div>
+        </div>
+        <div class="ont-node" onclick="event.stopPropagation(); this.classList.toggle('open')">
+          <div class="ont-node-header">
+            <span class="ont-node-title">📄 Loan Account</span>
+            <span class="ont-node-type" style="background:var(--amber-light);color:var(--amber);">Subclass</span>
+          </div>
+          <div class="ont-props">
+            <div class="ont-prop"><strong>Types:</strong> Mortgage, Auto, Personal, Commercial Line of Credit</div>
+            <div class="ont-prop"><strong>Additional Properties:</strong> Principal, Rate, Term, Amortization Type, Collateral Link</div>
+            <div class="ont-prop"><strong>Rule:</strong> Secured loans must link to at least one Collateral item.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ont-node" onclick="this.classList.toggle('open')">
+      <div class="ont-node-header">
+        <span class="ont-node-title">💳 Transaction</span>
+        <span class="ont-node-type" style="background:var(--purple-light);color:var(--purple);">Core Class</span>
+      </div>
+      <div class="ont-props">
+        <div class="ont-prop"><strong>Definition:</strong> A financial event that moves value — a debit, credit, transfer, payment, or fee.</div>
+        <div class="ont-prop"><strong>Properties:</strong> Transaction ID, Date/Time, Amount, Currency, Channel, Status</div>
+        <div class="ont-prop"><strong>Types:</strong> Deposit, Withdrawal, Transfer, Loan Payment, Fee Assessment, Wire</div>
+      </div>
+    </div>
+
+    <div class="ont-node" onclick="this.classList.toggle('open')">
+      <div class="ont-node-header">
+        <span class="ont-node-title">🏠 Collateral</span>
+        <span class="ont-node-type" style="background:var(--rose-light);color:var(--rose);">Core Class</span>
+      </div>
+      <div class="ont-props">
+        <div class="ont-prop"><strong>Definition:</strong> An asset pledged to secure a loan obligation.</div>
+        <div class="ont-prop"><strong>Properties:</strong> Collateral ID, Type, Appraised Value, Appraisal Date, Location</div>
+        <div class="ont-prop"><strong>Types:</strong> Real Estate, Vehicle, Equipment, Securities, Cash</div>
+        <div class="ont-prop"><strong>Rule:</strong> Appraised value must be refreshed per policy (annually for RE, quarterly for securities).</div>
+      </div>
+    </div>
+
+    <div class="ont-node" onclick="this.classList.toggle('open')">
+      <div class="ont-node-header">
+        <span class="ont-node-title">📦 Product</span>
+        <span class="ont-node-type" style="background:var(--slate-light);color:var(--slate);">Core Class</span>
+      </div>
+      <div class="ont-props">
+        <div class="ont-prop"><strong>Definition:</strong> A financial offering the bank makes available — the template from which Accounts are created.</div>
+        <div class="ont-prop"><strong>Properties:</strong> Product Code, Product Name, Category (Lending/Deposit/Fee-based), Eligibility Rules</div>
+        <div class="ont-prop"><strong>Relationship:</strong> An Account <em>is an instance of</em> a Product.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key Relationships</h3>
+  <p>The ontology doesn't just define concepts in isolation — it captures how they connect:</p>
+
+  <div class="rel-card">
+    <div class="rel-line">
+      <span class="rel-entity ab1">Party</span>
+      <span class="rel-arrow">—</span>
+      <span class="rel-label">holds</span>
+      <span class="rel-arrow">→</span>
+      <span class="rel-entity ab4">Account</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--text-dim);margin:6px 0 0;">A Party can hold multiple Accounts. Each Account must have at least one Party. The Party's <strong>role</strong> (Owner, Co-signer, Guarantor, Beneficiary) is captured on the relationship.</p>
+  </div>
+
+  <div class="rel-card">
+    <div class="rel-line">
+      <span class="rel-entity ab4">Loan Account</span>
+      <span class="rel-arrow">—</span>
+      <span class="rel-label">is secured by</span>
+      <span class="rel-arrow">→</span>
+      <span class="rel-entity ab6">Collateral</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--text-dim);margin:6px 0 0;">A Loan can be secured by multiple Collateral items. One Collateral item can secure multiple Loans (cross-collateralization).</p>
+  </div>
+
+  <div class="rel-card">
+    <div class="rel-line">
+      <span class="rel-entity ab4">Account</span>
+      <span class="rel-arrow">—</span>
+      <span class="rel-label">records</span>
+      <span class="rel-arrow">→</span>
+      <span class="rel-entity ab5">Transaction</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--text-dim);margin:6px 0 0;">Every Transaction is recorded against an Account. Transfers involve two Accounts (source and destination).</p>
+  </div>
+
+  <div class="rel-card">
+    <div class="rel-line">
+      <span class="rel-entity ab4">Account</span>
+      <span class="rel-arrow">—</span>
+      <span class="rel-label">is an instance of</span>
+      <span class="rel-arrow">→</span>
+      <span class="rel-entity ab7">Product</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--text-dim);margin:6px 0 0;">Every Account is created from a Product template. The Product defines terms, eligibility, and pricing rules.</p>
+  </div>
+
+  <div class="rel-card">
+    <div class="rel-line">
+      <span class="rel-entity ab1">Organization</span>
+      <span class="rel-arrow">—</span>
+      <span class="rel-label">has beneficial owner</span>
+      <span class="rel-arrow">→</span>
+      <span class="rel-entity ab2">Individual</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--text-dim);margin:6px 0 0;">Every Organization must identify its Beneficial Owners (individuals with 25%+ ownership or control) per BSA/AML requirements.</p>
+  </div>
+</div>
+
+<!-- ====== TAB 5: HOW IT'S BUILT ====== -->
+<div class="tab-panel" id="tab-how">
+  <span class="sec-label la">Build Process</span>
+  <h2>How Meridian Bank Built Its Ontology</h2>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h4>Identify Core Business Concepts</h4>
+        <p>Workshop with business leaders across Retail, Commercial, Risk, and Compliance. Agree on the 10-20 most important concepts: Customer, Account, Loan, Transaction, Collateral, Product, etc.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h4>Define Each Concept Precisely</h4>
+        <p>Write a single, enterprise-agreed definition for each concept. "Customer" no longer means three different things — there is one definition of "Party" with sub-types for Individual and Organization.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h4>Map Hierarchies (Is-a Relationships)</h4>
+        <p>Define class hierarchies: An Individual <em>is a</em> Party. A Mortgage <em>is a</em> Loan Account. A Loan Account <em>is an</em> Account. This lets AI reason: anything true about a Party is also true about an Individual.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h4>Define Relationships &amp; Roles</h4>
+        <p>Specify how concepts connect and what roles are possible: a Party <em>holds</em> an Account with a role of Owner, Co-signer, Guarantor, or Beneficiary.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <h4>Add Business Rules &amp; Constraints</h4>
+        <p>Encode constraints: "Secured loans must have collateral." "Every Organization must have a Beneficial Owner." These become machine-checkable quality rules.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-content">
+        <h4>Publish &amp; Connect to Systems</h4>
+        <p>The ontology is published in a knowledge graph or metadata platform (common tools: TopBraid, Stardog, Palantir Foundry, or a custom knowledge graph). Systems, AI agents, and the semantic layer all reference it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <h4>💡 Key Point for Leaders</h4>
+    <p>Steps 1-4 are where business leaders add the most value. You define <strong>what the bank's key concepts are</strong> and how they relate. The technology team handles encoding and publishing. An ontology built only by IT will miss critical business nuance.</p>
+  </div>
+</div>
+
+<!-- ====== TAB 6: IN ACTION ====== -->
+<div class="tab-panel" id="tab-action">
+  <span class="sec-label lp">In Action</span>
+  <h2>How the Ontology Changes the Game</h2>
+  <p>Click a scenario to see the ontology at work:</p>
+
+  <div class="scenario-wrap">
+    <div class="scenario-tabs">
+      <button class="s-btn active" data-s="o1">AI Reasoning</button>
+      <button class="s-btn" data-s="o2">Regulatory Query</button>
+      <button class="s-btn" data-s="o3">Data Integration</button>
+      <button class="s-btn" data-s="o4">Risk Analysis</button>
+    </div>
+
+    <div class="scenario active" id="o1">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--purple);">CEO</div>
+        <div class="bubble">"How many customers do we have?"</div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--blue);">AI</div>
+        <div class="bubble ai">
+          <div class="label" style="color:var(--blue);">AI with Ontology</div>
+          The AI consults the ontology and knows:<br><br>
+          ✅ "Customer" is a <strong>Party</strong> who holds at least one active Account<br>
+          ✅ A Party can be an <strong>Individual</strong> or an <strong>Organization</strong><br>
+          ✅ One person with 3 accounts = 1 customer, not 3<br>
+          ✅ The Party ID is the deduplication key across all systems<br><br>
+          <strong>Result:</strong> "Meridian has 2.4M active customers — 2.1M individuals and 300K organizations."
+        </div>
+      </div>
+      <div class="callout callout-rose">
+        <h4>❌ Without the ontology</h4>
+        <p>The AI counts records in the CRM (3.1M), which includes inactive accounts, duplicates, and doesn't include commercial clients from a separate system. The CEO gets a misleading number.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="o2">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--teal);">EX</div>
+        <div class="bubble">
+          <div class="label" style="color:var(--teal);">Bank Examiner</div>
+          "Show us all exposures — direct and indirect — to Acme Corp and its related entities."
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--blue);">AI</div>
+        <div class="bubble ai">
+          The ontology enables the system to:<br><br>
+          ✅ Find Acme Corp as an <strong>Organization</strong><br>
+          ✅ Traverse the <em>has beneficial owner</em> relationship to find controlling <strong>Individuals</strong><br>
+          ✅ Find other <strong>Organizations</strong> those individuals control<br>
+          ✅ Aggregate all <strong>Loan Accounts</strong> and <strong>Collateral</strong> across the entire relationship network<br><br>
+          <strong>Result:</strong> Complete exposure map in minutes, not weeks.
+        </div>
+      </div>
+      <div class="callout callout-rose">
+        <h4>❌ Without the ontology</h4>
+        <p>An analyst manually searches five systems, hoping they find all related entities. They miss a subsidiary and underreport exposure by $40M. The examiner flags a finding.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="o3">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--amber);">DT</div>
+        <div class="bubble">
+          <div class="label" style="color:var(--amber);">Data Integration Team</div>
+          Meridian acquires a smaller bank. They need to merge 800K customer records from a completely different system.
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--blue);">AI</div>
+        <div class="bubble ai">
+          The ontology serves as the <strong>mapping target</strong>:<br><br>
+          ✅ The acquired bank's "Client" maps to Meridian's <strong>Party → Individual</strong><br>
+          ✅ Their "Checking_Acct" maps to <strong>Account → Deposit Account → Checking</strong><br>
+          ✅ Their "Mortgage" maps to <strong>Account → Loan Account → Mortgage</strong><br>
+          ✅ Missing fields are flagged automatically because required properties are defined in the ontology<br><br>
+          Integration that would take 6 months takes 6 weeks.
+        </div>
+      </div>
+      <div class="callout callout-rose">
+        <h4>❌ Without the ontology</h4>
+        <p>Each field is mapped manually by analysts comparing spreadsheets. Mismatches aren't caught until months later when reports break. The integration takes a year.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="o4">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--green);">CRO</div>
+        <div class="bubble">
+          <div class="label" style="color:var(--green);">Chief Risk Officer</div>
+          "Show me all loans where the collateral value has dropped below 80% of the outstanding balance, grouped by collateral type and region."
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--blue);">AI</div>
+        <div class="bubble ai">
+          The ontology enables the AI to reason across concepts:<br><br>
+          ✅ <strong>Loan Account</strong> <em>is secured by</em> <strong>Collateral</strong> → joins them correctly<br>
+          ✅ Collateral has <em>Appraised Value</em> and <em>Type</em> → filters and groups<br>
+          ✅ Loan has <em>Outstanding Balance</em> → compares to collateral value<br>
+          ✅ Collateral has <em>Location</em> → enables geographic grouping<br><br>
+          The query runs automatically because the ontology knows exactly how these concepts connect.
+        </div>
+      </div>
+      <div class="callout callout-rose">
+        <h4>❌ Without the ontology</h4>
+        <p>The risk analyst must know which systems hold collateral data, which hold loan balances, and how to join them. Different analysts write different queries and get different results.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TAB 7: BENEFITS ====== -->
+<div class="tab-panel" id="tab-benefits">
+  <span class="sec-label lg">The Payoff</span>
+  <h2>Why Ontology Matters for the Bank</h2>
+
+  <div class="cards">
+    <div class="card"><div class="card-icon">🧠</div><h4>AI That Truly Understands</h4><p>AI agents can reason about your business — not just calculate metrics, but understand what a "customer" is, how entities relate, and what rules apply.</p></div>
+    <div class="card"><div class="card-icon">🌐</div><h4>Common Business Language</h4><p>"Customer," "Account," and "Exposure" mean the same thing across every system, report, and conversation.</p></div>
+    <div class="card"><div class="card-icon">🔍</div><h4>Relationship Discovery</h4><p>Traverse complex webs: find all entities connected to a person, trace ownership chains, uncover hidden concentrations.</p></div>
+    <div class="card"><div class="card-icon">⚖️</div><h4>Regulatory Readiness</h4><p>Instantly answer examiner questions about related-party exposure, beneficial ownership, and concentration risk.</p></div>
+    <div class="card"><div class="card-icon">🔌</div><h4>Faster Integration</h4><p>Mergers, acquisitions, and new system integrations map to the ontology — cutting timelines from months to weeks.</p></div>
+    <div class="card"><div class="card-icon">✅</div><h4>Built-In Data Quality</h4><p>Ontology rules ("every loan needs a borrower") become automated quality checks. Bad data is caught at the source.</p></div>
+  </div>
+
+  <h3 style="margin-top:32px;">Before &amp; After Comparison</h3>
+  <table class="cmp-table">
+    <tr><th style="width:30%;">Area</th><th>Before (No Ontology)</th><th>After (With Ontology)</th></tr>
+    <tr><td><strong>"Customer" definition</strong></td><td class="bad">Different per system and team</td><td class="good">✓ One enterprise-wide Party model</td></tr>
+    <tr><td><strong>AI understanding</strong></td><td class="bad">AI calculates but doesn't understand relationships</td><td class="good">✓ AI reasons about concepts, hierarchies, and rules</td></tr>
+    <tr><td><strong>Examiner request</strong></td><td class="bad">Weeks of manual data stitching</td><td class="good">✓ Automated relationship traversal in minutes</td></tr>
+    <tr><td><strong>M&A integration</strong></td><td class="bad">6-12 months of manual field mapping</td><td class="good">✓ Map to ontology — 4-8 weeks</td></tr>
+    <tr><td><strong>Cross-system queries</strong></td><td class="bad">Requires knowing each system's structure</td><td class="good">✓ Query using business concepts, ontology resolves</td></tr>
+    <tr><td><strong>Data quality</strong></td><td class="bad">Errors found downstream in reports</td><td class="good">✓ Rules enforced at data entry</td></tr>
+    <tr><td><strong>New employee onboarding</strong></td><td class="bad">Learn 15 systems and their quirks</td><td class="good">✓ Learn the ontology — one conceptual model</td></tr>
+  </table>
+
+  <h3>Ontology + Semantic Layer + Data Mesh — The Full Picture</h3>
+  <div class="arch">
+    <div class="arch-tier">
+      <div class="arch-label">Ontology — what things ARE and how they relate</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab5">Party · Account · Transaction · Collateral · Product</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ informs</div>
+    <div class="arch-tier">
+      <div class="arch-label">Data Mesh — who OWNS each domain</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab1">Lending</div>
+        <div class="arch-box ab2">Payments</div>
+        <div class="arch-box ab3">Risk</div>
+        <div class="arch-box ab4">Treasury</div>
+        <div class="arch-box ab6">Customer</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ measured by</div>
+    <div class="arch-tier">
+      <div class="arch-label">Semantic Layer — how to MEASURE things</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab4" style="min-width:340px;">Net Revenue · Exposure · CET1 · Charge-Off Rate</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇ consumed by</div>
+    <div class="arch-tier">
+      <div class="arch-label">Consumers</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab3">AI Agents</div>
+        <div class="arch-box ab3">Dashboards</div>
+        <div class="arch-box ab3">Reg. Reports</div>
+        <div class="arch-box ab3">Analysts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:40px 20px;color:var(--text-dim);font-size:.78rem;border-top:1px solid var(--border);">
+  Ontology in Banking — Meridian Bank (fictional example) — For business education purposes
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+document.querySelectorAll('.s-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = btn.closest('.scenario-wrap');
+    wrap.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+    wrap.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.s).classList.add('active');
+  });
+});
+document.querySelectorAll('.acc-header').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
